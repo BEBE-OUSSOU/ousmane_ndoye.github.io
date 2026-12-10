@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ousmane Ndoye | Edge AI, Autonomous UAV Systems & Embedded Control</title>
+  <meta name="description" content="Ousmane Ndoye, M.Sc. researcher in Electrical & Electronics Engineering at Ondokuz Mayıs University. Edge AI, autonomous UAV navigation, flight control and embedded systems.">
+  <meta name="theme-color" content="#0E1419">
+  <meta property="og:title" content="Ousmane Ndoye | Engineering portfolio">
+  <meta property="og:description" content="Edge AI, autonomous UAV systems and embedded control. M.Sc. researcher, Ondokuz Mayıs University.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Semi+Condensed:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Ousmane Ndoye, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M5 17h8l3-3 3 3h8"/></svg>
+        <span>Ousmane Ndoye</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-status"><span class="dot" aria-hidden="true"></span>M.Sc. researcher, Ondokuz Mayıs University</p>
+          <h1 id="hero-title">Ousmane<br>Ndoye</h1>
+          <p class="hero-lede">Electrical &amp; electronics engineer building the estimation, control and edge-AI layers that keep small autonomous aircraft stable, located and safe.</p>
+          <dl class="hero-facts">
+            <div><dt>Focus</dt><dd>Edge AI, UAV navigation, flight control, embedded systems</dd></div>
+            <div><dt>Based in</dt><dd>Samsun, Türkiye</dd></div>
+            <div><dt>Speaks</dt><dd>English, French, Turkish, Wolof</dd></div>
+          </dl>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">See projects</a>
+            <a class="btn" href="#publications">Read publications</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <!-- Attitude indicator: the hero's one moving element -->
+        <figure class="hud" aria-label="Animated attitude indicator showing roll and pitch estimates">
+          <div class="hud-frame">
+            <svg class="hud-svg" viewBox="-110 -110 220 220" role="img" aria-hidden="true">
+              <defs>
+                <clipPath id="hud-clip"><circle r="92"/></clipPath>
+              </defs>
+              <g clip-path="url(#hud-clip)">
+                <g id="hud-horizon">
+                  <rect class="hud-sky" x="-300" y="-300" width="600" height="300"/>
+                  <rect class="hud-ground" x="-300" y="0" width="600" height="300"/>
+                  <line class="hud-hline" x1="-300" y1="0" x2="300" y2="0"/>
+                  <g class="hud-ladder" id="hud-ladder"></g>
+                </g>
+              </g>
+              <circle class="hud-bezel" r="92"/>
+              <g id="hud-rollscale" class="hud-rollscale"></g>
+              <path class="hud-pointer" d="M0 -92 l-6 -10 h12 z"/>
+              <g class="hud-aircraft">
+                <path d="M-58 0 h34 l8 9 l8 -9 h0" />
+                <path d="M58 0 h-34 l-8 9 l-8 -9" />
+                <circle r="2.5"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="hud-readouts">
+            <div><span>Roll</span><output id="ro-roll">0.0°</output></div>
+            <div><span>Pitch</span><output id="ro-pitch">0.0°</output></div>
+            <div><span>Alt</span><output id="ro-alt">120.0 m</output></div>
+            <div><span>Filter</span><output>2D Kalman</output></div>
+          </figcaption>
+          <p class="hud-hint">Move your cursor over the page to tilt the aircraft. The readout is smoothed the way a filter would smooth a noisy IMU.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-text">
+          <h2 id="about-title">About</h2>
+          <p>I work where hardware meets estimation: custom flight-controller boards, sensor fusion that runs on microcontrollers, and autonomy stacks that fit inside the size, weight, power and cost budget of small drones.</p>
+          <p>I'm a Türkiye Scholarships M.Sc. researcher at Ondokuz Mayıs University. My research looks at navigation integrity, multi-sensor fusion and resilient positioning for teams of SWaP-C constrained UAVs. Alongside research, I captain a TEKNOFEST swarm-UAV team and lead SOPI, an agri-tech startup building autonomous spraying and crop-monitoring drones, incubated at BTM Istanbul.</p>
+        </div>
+        <aside class="honors" aria-labelledby="honors-title">
+          <h3 id="honors-title">Academic record</h3>
+          <ul class="honor-list">
+            <li><strong>4.0 / 4.0</strong><span>B.Sc. GPA, Tokat Gaziosmanpaşa University</span></li>
+            <li><strong>1st</strong><span>in the EEE department</span></li>
+            <li><strong>2nd</strong><span>in the Faculty of Engineering &amp; Architecture</span></li>
+            <li><strong>2026</strong><span>Among the university's most successful students</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <h3 class="sub-title">Education</h3>
+        <ol class="edu-timeline" id="education-list"><!-- rendered from data.js --></ol>
+      </div>
+
+      <div class="wrap">
+        <h3 class="sub-title">Tools I work with</h3>
+        <div class="skills-grid" id="skills-grid"><!-- rendered from data.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ Projects ============ -->
+    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="projects-title">Projects</h2>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" data-filter="uav" aria-pressed="false">UAV &amp; control</button>
+            <button class="filter" data-filter="embedded" aria-pressed="false">Embedded &amp; hardware</button>
+            <button class="filter" data-filter="ai" aria-pressed="false">Full-stack &amp; AI</button>
+          </div>
+        </div>
+        <div class="project-grid" id="project-grid" aria-live="polite"><!-- rendered from data.js --></div>
+        <p class="empty-state" id="project-empty" hidden>No projects in this category yet.</p>
+      </div>
+    </section>
+
+    <!-- ============ Publications ============ -->
+    <section class="section" id="publications" aria-labelledby="pubs-title">
+      <div class="wrap">
+        <h2 id="pubs-title">Publications</h2>
+        <ol class="pub-list" id="pub-list"><!-- rendered from data.js --></ol>
+      </div>
+    </section>
+
+    <!-- ============ Awards ============ -->
+    <section class="section section-alt" id="awards" aria-labelledby="awards-title">
+      <div class="wrap">
+        <h2 id="awards-title">Awards &amp; programs</h2>
+        <div class="awards" id="awards-list"><!-- rendered from data.js --></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Contact ============ -->
+  <footer class="site-footer" id="contact" aria-labelledby="contact-title">
+    <div class="wrap footer-grid">
+      <div>
+        <h2 id="contact-title">Let's build something that flies</h2>
+        <p class="footer-lede">Open to research collaborations, internships in UAV and defence-tech, and conversations about edge AI and embedded control.</p>
+      </div>
+      <ul class="contact-links" id="contact-links"><!-- rendered from data.js --></ul>
+    </div>
+    <div class="wrap footer-base">
+      <p>© <span id="year">2026</span> Ousmane Ndoye</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
